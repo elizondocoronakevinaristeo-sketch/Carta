@@ -11,7 +11,7 @@
 --ease-out:cubic-bezier(.2,.8,.2,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);--ease-io:cubic-bezier(.65,0,.35,1)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% -10%,#39745b 0,#1a4c3c 36%,#0b2824 78%);overflow-x:hidden}
+body{margin:0;min-height:100vh;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;color:var(--cream);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% -10%,#39745b 0,#1a4c3c 36%,#0b2824 78%);overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 12% 20%,#ffffff0c 0 1px,transparent 2px),radial-gradient(circle at 78% 45%,#ffffff0b 0 1px,transparent 2px);background-size:140px 160px,190px 210px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -46,16 +46,18 @@ h1 .w{display:inline-block;animation:wordIn 1.4s calc(.4s + var(--i)*.17s) var(-
 .subtitle{font:15px/1.8 system-ui,sans-serif;color:#e7e5d7;max-width:500px;margin:0 auto;animation:fadeUp 1.3s 1.2s var(--ease-out) backwards}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}}
 
-/* ---------- Guirnalda con cable que se dibuja y focos que caen ---------- */
-.garland{position:relative;width:226px;height:48px;margin:22px auto 6px}
-.garland svg{position:absolute;left:0;top:5px;width:226px;height:30px;overflow:visible}
-.garland path{fill:none;stroke:#d9c38a77;stroke-width:1.2;stroke-linecap:round;stroke-dasharray:1;animation:wire 1.5s 1.4s var(--ease-io) backwards}
+/* ---------- Guirnalda a todo lo ancho; los focos siguen secuencias como una serie real ---------- */
+.garland{position:relative;width:100vw;margin:22px 0 10px calc(50% - 50vw);height:var(--gh,60px)}
+.garland svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.garland path{fill:none;stroke:#d9c38a66;stroke-width:1.3;stroke-linecap:round;stroke-dasharray:1;animation:wire 1.8s 1.3s var(--ease-io) backwards}
 @keyframes wire{from{stroke-dashoffset:1}}
-.bulb{position:absolute;left:calc(var(--i)*36px);top:calc(5px + var(--y));width:10px;height:14px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 16px 6px var(--g);animation:bulbIn .9s calc(1.6s + var(--i)*.1s) var(--ease-spring) backwards,bulbGlow 2.3s calc(2.8s + var(--i)*.26s) ease-in-out infinite alternate}
-.bulb:before{content:"";position:absolute;left:50%;top:-4px;width:2px;height:5px;margin-left:-1px;background:#d9c38acc;border-radius:1px}
-.bulb.a{--c:#f5d98f;--g:#f1d08066}.bulb.b{--c:#e89a9b;--g:#e89a9b66}.bulb.c{--c:#c4dfad;--g:#c4dfad55}
-@keyframes bulbIn{from{opacity:0;transform:translateY(-16px) scale(.4)}}
-@keyframes bulbGlow{to{opacity:.45;filter:brightness(.78);box-shadow:0 0 5px 1px var(--g)}}
+.bulb{position:absolute;left:var(--x);top:calc(var(--y) + 5px);width:10px;height:15px;translate:-50% 0;rotate:var(--r);transform-origin:50% -5px;border-radius:50% 50% 50% 50%/42% 42% 58% 58%;background:radial-gradient(circle at 36% 30%,#fff9 0 12%,transparent 40%),var(--c);box-shadow:0 0 14px 5px var(--g),0 0 3px 1px var(--c);transition:filter .09s,box-shadow .09s;animation:bulbIn .9s calc(1.6s + var(--i)*.035s) var(--ease-spring) backwards}
+.bulb:before{content:"";position:absolute;left:50%;top:-5px;width:5px;height:6px;margin-left:-2.5px;border-radius:1.5px 1.5px 1px 1px;background:linear-gradient(90deg,#16382c,#4a7660,#16382c)}
+.bulb:after{content:"";position:absolute;inset:-12px -9px}
+.bulb.off{filter:brightness(.36) saturate(.5);box-shadow:0 0 0 0 transparent,0 0 0 0 transparent;transition-duration:.26s}
+.garland.fade .bulb{transition-duration:1.1s}
+.bulb.r{--c:#ff5a5f;--g:#ff5a5f77}.bulb.g{--c:#5fdc8a;--g:#5fdc8a66}.bulb.y{--c:#ffd36b;--g:#ffd36b77}.bulb.b{--c:#6cb8ff;--g:#6cb8ff70}.bulb.o{--c:#ffa45c;--g:#ffa45c70}
+@keyframes bulbIn{from{opacity:0;transform:translateY(-18px) scale(.4)}}
 
 /* ---------- Contador ---------- */
 .counter{position:relative;isolation:isolate;max-width:450px;margin:30px auto 40px;padding:23px 18px 21px;text-align:center;border:1px solid #dfc78388;border-radius:20px;background:linear-gradient(145deg,#ffffff13,#ffffff05);box-shadow:0 18px 55px #0002,inset 0 0 25px #ffffff08;backdrop-filter:blur(10px);animation:fadeUp 1.2s 1.6s var(--ease-out) backwards}
@@ -65,7 +67,7 @@ h1 .w{display:inline-block;animation:wordIn 1.4s calc(.4s + var(--i)*.17s) var(-
 @keyframes sheen{0%{background-position:160% 0}35%,100%{background-position:-60% 0}}
 .counter-label{font:11px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .count{font:clamp(48px,11vw,70px)/1.2 Georgia,serif;color:#fff0c5;margin:8px 0 3px;text-shadow:0 0 25px #e8c77955;font-variant-numeric:tabular-nums;transition:transform .7s var(--ease-spring),text-shadow .7s,color .7s}
-.count.bump{transform:scale(1.07);color:#fff8de;text-shadow:0 0 38px #ffe6a0}
+.count.bump{color:#fff8de;text-shadow:0 0 38px #ffe6a0}
 .count-note{font:13px system-ui,sans-serif;color:#e7ddc9}
 .delta{position:absolute;right:26px;top:52px;color:var(--gold);font:600 15px system-ui,sans-serif;pointer-events:none;text-shadow:0 0 12px #efd28b88;animation:deltaUp 1.8s var(--ease-out) forwards}
 @keyframes deltaUp{0%{opacity:0;transform:translateY(10px)}20%{opacity:1}100%{opacity:0;transform:translateY(-36px)}}
@@ -88,6 +90,13 @@ h1 .w{display:inline-block;animation:wordIn 1.4s calc(.4s + var(--i)*.17s) var(-
 .envelope-button:focus-visible{outline:2px solid var(--gold);outline-offset:12px;border-radius:12px}
 .env-back{position:absolute;inset:0;background:#8d303c;border-radius:8px;box-shadow:inset 0 -8px 0 #692630}
 .env-letter{position:absolute;z-index:1;left:7%;right:7%;bottom:9px;height:154px;border-radius:4px;background:var(--cream);color:#9b3c48;display:flex;align-items:flex-start;justify-content:center;padding-top:20px;font-size:20px;box-shadow:0 0 0 1px #e7d8bd;transition:transform .75s var(--ease-io),box-shadow .8s}
+.env-letter{flex-direction:column;align-items:center;gap:7px}
+.el-rule{color:#c9a256;font-size:11px;letter-spacing:.5em;margin-right:-.5em}
+.el-from{font-size:13px;font-style:italic;color:#8e5a52}
+.el-lines{width:58%;height:21px;margin-top:3px;background:linear-gradient(#e2d3b8,#e2d3b8) 50% 0/100% 1px no-repeat,linear-gradient(#e2d3b8,#e2d3b8) 50% 10px/80% 1px no-repeat,linear-gradient(#e2d3b8,#e2d3b8) 50% 20px/55% 1px no-repeat}
+.el-rule,.el-from,.el-lines{opacity:0;transform:translateY(5px);transition:opacity .6s,transform .6s var(--ease-out)}
+.envelope.opening .el-rule,.envelope.opening .el-from,.envelope.opening .el-lines{opacity:1;transform:none}
+.envelope.opening .el-rule{transition-delay:.85s}.envelope.opening .el-from{transition-delay:1s}.envelope.opening .el-lines{transition-delay:1.15s}
 .env-front{position:absolute;inset:0;z-index:3;border-radius:0 0 8px 8px;background:#b94750;clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);pointer-events:none}
 .env-flap{position:absolute;z-index:4;inset:0 0 auto;height:60%;background:linear-gradient(145deg,#d77a72,#c45c60);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transform:perspective(700px) rotateX(0deg);filter:drop-shadow(0 3px 3px #4b1d1d33) brightness(1);transition:transform .9s .3s cubic-bezier(.3,.7,.2,1),filter .9s .3s,z-index 0s .75s}
 .envelope-button:not([aria-expanded="true"]):hover .env-flap{transform:perspective(700px) rotateX(-16deg);transition-delay:0s}
@@ -131,6 +140,17 @@ h1 .w{display:inline-block;animation:wordIn 1.4s calc(.4s + var(--i)*.17s) var(-
 .close-btn{margin-top:22px;padding:10px 17px;border-color:#d8bd7c;border-radius:30px}
 .footer{text-align:center;color:#c9c0a9;font:11px system-ui,sans-serif;margin:36px 0 0}
 
+/* ---------- Botón de música ---------- */
+.music-btn{position:fixed;z-index:9;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;border-radius:50%;border:1px solid #e8cd8999;background:#0b282499;backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:0 0 14px;cursor:pointer;transition:transform .3s var(--ease-spring),background .3s;animation:fadeUp 1s 2.4s var(--ease-out) backwards}
+.music-btn[hidden]{display:none}
+.music-btn:hover{transform:scale(1.08);background:#16483bcc}
+.music-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.music-btn i{width:3px;height:5px;border-radius:2px;background:var(--gold);opacity:.55;transition:height .3s,opacity .3s}
+.music-btn.on i{opacity:1;animation:eq .9s ease-in-out infinite alternate}
+.music-btn.on i:nth-child(2){animation-delay:-.3s;animation-duration:.7s}
+.music-btn.on i:nth-child(3){animation-delay:-.6s;animation-duration:1.1s}
+@keyframes eq{from{height:4px}to{height:16px}}
+
 /* ---------- Confeti y ondas (animados desde JS) ---------- */
 .confetti{position:fixed;left:0;top:0;z-index:8;pointer-events:none;line-height:1;will-change:transform,opacity}
 .ring{position:fixed;z-index:7;width:340px;height:340px;border-radius:50%;border:1.5px solid #efd28bcc;box-shadow:0 0 40px #efd28b55,inset 0 0 40px #efd28b33;pointer-events:none}
@@ -142,21 +162,20 @@ h1 .w{display:inline-block;animation:wordIn 1.4s calc(.4s + var(--i)*.17s) var(-
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <canvas id="snow" aria-hidden="true"></canvas><div id="sparkles" aria-hidden="true"></div>
+<audio id="bgm" src="cancion.mp3" loop preload="auto"></audio>
+<button class="music-btn" id="musicBtn" aria-label="Reproducir la música" aria-pressed="false"><i></i><i></i><i></i></button>
 <main class="wrap">
 <header class="hero">
 <div class="kicker">Una pequeña sorpresa de temporada</div>
 <h1><span class="w" style="--i:0">Feliz</span> <span class="w" style="--i:1">Navidad,</span><br><span class="w" style="--i:2">Mizu</span></h1>
 <span class="hero-star" aria-hidden="true">✦</span>
 <p class="subtitle">Ojalá esta época te encuentre rodeado de calma, alegría y personas que te hagan bien.</p>
-<div class="garland" aria-hidden="true">
-<svg viewBox="0 0 226 30"><path d="M5 0 Q113 28 221 0" pathLength="1"/></svg>
-<i class="bulb a" style="--i:0;--y:0px"></i><i class="bulb b" style="--i:1;--y:8px"></i><i class="bulb c" style="--i:2;--y:12px"></i><i class="bulb a" style="--i:3;--y:14px"></i><i class="bulb b" style="--i:4;--y:12px"></i><i class="bulb c" style="--i:5;--y:8px"></i><i class="bulb a" style="--i:6;--y:0px"></i>
-</div>
+<div class="garland" id="garland" aria-hidden="true"><svg><path pathLength="1"/></svg></div>
 </header>
 
 <section class="counter">
 <div class="counter-label">Pensamientos para Mizu</div>
-<div class="count" id="count">18,000</div>
+<div class="count" id="count">0</div>
 <div class="count-note">Y todavía quedan muchos más por contar ✨</div>
 <span class="sr" id="countLive" aria-live="polite"></span>
 </section>
@@ -166,7 +185,7 @@ h1 .w{display:inline-block;animation:wordIn 1.4s calc(.4s + var(--i)*.17s) var(-
 <button class="envelope-button" id="openBtn" aria-label="Abrir la carta de Navidad" aria-expanded="false">
 <span class="env-glow" aria-hidden="true"></span>
 <div class="envelope" id="envelope">
-<div class="env-back"></div><div class="env-letter">Una carta para Mizu ♡</div><div class="env-front"></div><div class="env-flap"></div><div class="seal" id="seal">✦</div>
+<div class="env-back"></div><div class="env-letter"><span>Una carta para Mizu ♡</span><span class="el-rule" aria-hidden="true">✦ ❄ ✦</span><span class="el-from">De Ari, para esta Navidad</span><span class="el-lines" aria-hidden="true"></span></div><div class="env-front"></div><div class="env-flap"></div><div class="seal" id="seal">✦</div>
 </div>
 </button>
 <p class="hint" id="hint">Hay algo que quería decirte. Toca el sobre para abrirlo.</p>
@@ -241,20 +260,71 @@ function burst(x,y,n=36,power=1){
   }
 }
 
-/* ---------- Contador (lo llama el módulo de Firebase) ---------- */
+/* ---------- Contador por escalones: de 1 en 1 hasta 20, de 10 en 10 hasta 120, de 100 en 100 hasta 1,120, de 1,000 en 1,000… ---------- */
 const countEl=$("count"),counter=document.querySelector(".counter"),live=$("countLive"),fmt=n=>new Intl.NumberFormat("es-MX").format(n);
-let shown=18000,raf=0,liveT=0;
+let shown=0,target=18000,from=0,ct=0,running=false,started=false;
+function stepSize(done,left){let s=1,lim=20;while(done>=lim){s*=10;lim+=s*10}let capped=false;while(s>1&&s>left){s/=10;capped=true}return[s,capped]}
+function tick(){
+  const left=Math.abs(target-shown);
+  if(!left){running=false;countEl.classList.remove("bump");countEl.animate([{transform:"scale(1.12)"},{transform:"scale(1)"}],{duration:700,easing:"cubic-bezier(.34,1.56,.64,1)"});live.textContent=fmt(shown);return}
+  const[s,capped]=stepSize(Math.abs(shown-from),left);
+  shown+=Math.sign(target-shown)*s;countEl.textContent=fmt(shown);
+  countEl.animate([{transform:"translateY(-4px) scale(1.035)"},{transform:"none"}],{duration:220,easing:"ease-out"});
+  ct=setTimeout(tick,capped?150:s===1?115:85);
+}
+function startCount(){running=true;from=shown;countEl.classList.add("bump");tick()}
 window.setThoughtCount=function(n){
-  const start=shown,end=Number(n);
-  if(!Number.isFinite(end)||end===start)return;
-  cancelAnimationFrame(raf);clearTimeout(liveT);
-  liveT=setTimeout(()=>{live.textContent=fmt(end)},1800);
-  if(reduce){shown=end;countEl.textContent=fmt(end);return}
-  if(end>start){const d=document.createElement("span");d.className="delta";d.textContent="+"+fmt(end-start)+" ✦";d.addEventListener("animationend",()=>d.remove());counter.appendChild(d)}
-  countEl.classList.add("bump");
-  const begin=performance.now(),dur=Math.min(2200,900+Math.abs(end-start)*.4);
-  (function tick(now){const p=Math.min(1,(now-begin)/dur),e=1-Math.pow(1-p,4);shown=Math.round(start+(end-start)*e);countEl.textContent=fmt(shown);if(p<1)raf=requestAnimationFrame(tick);else{shown=end;countEl.classList.remove("bump")}})(begin);
+  const end=Number(n);if(!Number.isFinite(end))return;
+  if(reduce){target=shown=end;countEl.textContent=live.textContent=fmt(end);return}
+  if(started&&!running&&end>shown){const d=document.createElement("span");d.className="delta";d.textContent="+"+fmt(end-shown)+" ✦";d.addEventListener("animationend",()=>d.remove());counter.appendChild(d)}
+  target=end;
+  if(started&&!running&&end!==shown)startCount();
 };
+if(reduce){shown=target;countEl.textContent=fmt(target)}else setTimeout(()=>{started=true;startCount()},2300);
+
+/* ---------- Guirnalda: se adapta al ancho y cambia de secuencia como una serie real ---------- */
+const gl=$("garland"),gpath=gl.querySelector("path"),tones=["r","g","y","b","o"];
+let bulbs=[],built=false,rz=0;
+function swing(e){if(reduce)return;const dir=e.movementX<0?-1:1;this.animate([0,16,-10,6,-3,0].map(a=>({transform:`rotate(${a*dir}deg)`})),{duration:1500,easing:"ease-out"})}
+function buildGarland(){
+  const w=gl.clientWidth,n=Math.max(2,Math.round(w/300)),seg=w/n,sag=Math.min(30,10+seg*.06),per=Math.max(4,Math.round(seg/44)),need=n*per;
+  gl.style.setProperty("--gh",(sag+30)+"px");
+  while(bulbs.length<need){const b=document.createElement("i");b.className="bulb "+tones[bulbs.length%5];b.style.setProperty("--i",bulbs.length);b.addEventListener("pointerenter",swing);gl.appendChild(b);bulbs.push(b)}
+  while(bulbs.length>need)bulbs.pop().remove();
+  let d="M0 3",k=0;
+  for(let s=0;s<n;s++){const x0=s*seg;d+=` Q${x0+seg/2} ${3+sag*2} ${x0+seg} 3`;
+    for(let j=0;j<per;j++,k++){const t=(j+.5)/per,b=bulbs[k];b.style.setProperty("--x",x0+seg*t+"px");b.style.setProperty("--y",3+4*sag*t*(1-t)+"px");b.style.setProperty("--r",Math.atan(4*sag*(1-2*t)/seg)*28+"deg")}}
+  gpath.setAttribute("d",d);
+  if(built)bulbs.forEach(b=>b.style.animation="none");built=true;
+}
+/* Funciones como las de un controlador de 8 modos: fijo, persecución, titileo, alterno suave y ola */
+const modes=[
+  {ms:5000,tick:600,f:()=>()=>true},
+  {ms:6000,tick:360,f:p=>i=>(i+p)%3!==0},
+  {ms:5500,tick:150,f:()=>()=>Math.random()>.14},
+  {ms:7800,tick:1300,fade:1,f:p=>i=>(i+p)%2===0},
+  {ms:6000,tick:75,f:p=>i=>((i-p)%14+14)%14<8}
+];
+let mi=0;
+function runLights(){const m=modes[mi],end=performance.now()+m.ms;let p=0;gl.classList.toggle("fade",!!m.fade);
+  (function t(){const on=m.f(p++);bulbs.forEach((b,i)=>b.classList.toggle("off",!on(i)));if(performance.now()<end)setTimeout(t,m.tick);else{mi=(mi+1)%modes.length;setTimeout(runLights,m.tick)}})()}
+buildGarland();
+addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(buildGarland,150)});
+if(!reduce)setTimeout(runLights,2600+bulbs.length*35);
+
+/* ---------- Sin selección ni copia de texto ---------- */
+["selectstart","copy","cut","dragstart"].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+document.addEventListener("contextmenu",e=>e.preventDefault());
+
+/* ---------- Música de fondo: empieza al abrir el sobre, con entrada y salida suaves ---------- */
+const VOL=.5; /* volumen de la música: 0 = silencio, 1 = máximo */
+const bgm=$("bgm"),mBtn=$("musicBtn");let fadeT=0,userMuted=false;
+function fadeTo(v,done){clearInterval(fadeT);fadeT=setInterval(()=>{const d=v-bgm.volume;if(Math.abs(d)<.02){bgm.volume=v;clearInterval(fadeT);done&&done()}else bgm.volume+=Math.sign(d)*.02},80)}
+function musicUI(on){mBtn.classList.toggle("on",on);mBtn.setAttribute("aria-pressed",on);mBtn.setAttribute("aria-label",on?"Pausar la música":"Reproducir la música")}
+function playMusic(){if(!bgm.paused){musicUI(true);fadeTo(VOL);return}bgm.volume=0;bgm.play().then(()=>{musicUI(true);fadeTo(VOL)}).catch(()=>{})}
+function pauseMusic(){musicUI(false);fadeTo(0,()=>bgm.pause())}
+mBtn.addEventListener("click",()=>{if(mBtn.classList.contains("on")){userMuted=true;pauseMusic()}else{userMuted=false;playMusic()}});
+bgm.addEventListener("error",()=>{mBtn.hidden=true});
 
 /* ---------- Sobre, carta y revelado ---------- */
 const envelope=$("envelope"),area=$("envelopeArea"),letter=$("letter"),btn=$("openBtn"),seal=$("seal"),msg=$("surpriseMessage"),sBtn=$("surpriseBtn");
@@ -272,6 +342,7 @@ btn.addEventListener("click",()=>{
   state="opening";
   btn.setAttribute("aria-expanded","true");
   envelope.classList.add("opening");
+  if(!userMuted)playMusic();
   const r=seal.getBoundingClientRect();
   burst(r.left+r.width/2,r.top+r.height/2,38);
   setTimeout(()=>{
